@@ -1,0 +1,24 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "stunting-share.csv",
+      "url": "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,NUTRITION,1.0/.NT_ANT_HAZ_NE2_MOD......?format=csv&labels=both",
+      "downloadBytes": 12108908,
+      "downloadSha256": "6e0d465471484bcd092b509b66a7733cfe2ceb261b2fce683cb6bb89725e458c",
+      "rowsKept": 15300,
+      "bytes": 1756543,
+      "sha256": "9ea53dfdf87f0d7388ad3b06711095ad916e8a33aeafbf0392b5800316f78ce6"
+    },
+    {
+      "name": "stunting-number.csv",
+      "url": "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,NUTRITION,1.0/.NT_ANT_HAZ_NE2_MOD_NUMTH......?format=csv&labels=both",
+      "downloadBytes": 13396658,
+      "downloadSha256": "e0069d16ebf9d5c4745facfd9af06774e0c49b7b37904b93e1be8660194d6ebe",
+      "rowsKept": 15300,
+      "bytes": 1988127,
+      "sha256": "e81a3f17308ce98d2f6e78f639ca9d28c4fe1a74ff28275ce0f57fdcfaee35ba"
+    }
+  ]
+}

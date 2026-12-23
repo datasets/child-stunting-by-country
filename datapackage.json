@@ -1,0 +1,1001 @@
+{
+  "name": "child-stunting-by-country",
+  "title": "Child Stunting by Country",
+  "description": "The share and number of children under five who are too short for their age, a sign of poor food and repeated illness, in 162 countries since 2000. Worldwide it is 150 million, almost one child in four.",
+  "keywords": [
+    "child stunting by country",
+    "stunting rate",
+    "stunted children",
+    "child malnutrition by country",
+    "chronic malnutrition",
+    "height for age",
+    "stunting in india",
+    "children under five nutrition"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-3.0-IGO",
+      "title": "Creative Commons Attribution 3.0 IGO",
+      "path": "https://data.humdata.org/dataset/unicef-nt-ant-haz-ne2-mod"
+    }
+  ],
+  "sources": [
+    {
+      "title": "UNICEF, WHO and World Bank joint child malnutrition estimates, 2025 edition: share of children stunted (UNICEF Data Warehouse, NT_ANT_HAZ_NE2_MOD)",
+      "path": "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,NUTRITION,1.0/.NT_ANT_HAZ_NE2_MOD......?format=csv"
+    },
+    {
+      "title": "UNICEF, WHO and World Bank joint child malnutrition estimates, 2025 edition: number of children stunted (UNICEF Data Warehouse, NT_ANT_HAZ_NE2_MOD_NUMTH)",
+      "path": "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,NUTRITION,1.0/.NT_ANT_HAZ_NE2_MOD_NUMTH......?format=csv"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 1000,
+    "gate": {
+      "minRows": 4050,
+      "key": [
+        "iso3",
+        "year"
+      ],
+      "maxKeyLoss": 0,
+      "dateField": "year",
+      "resources": {
+        "data/regions.csv": {
+          "minRows": 900,
+          "key": [
+            "region",
+            "year"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/countries.csv",
+      "name": "countries",
+      "title": "Stunted children under five by country and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "iso3",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, by its everyday English name.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter ISO 3166-1 country code.",
+            "constraints": {
+              "required": true,
+              "pattern": "[A-Z]{3}"
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year.",
+            "constraints": {
+              "required": true,
+              "minimum": 2000
+            }
+          },
+          {
+            "name": "stunted_pct",
+            "type": "number",
+            "description": "Children under five who are stunted (too short for their age), as a percentage of all children under five. A modelled estimate.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "stunted_pct_low",
+            "type": "number",
+            "description": "Lower end of the uncertainty range for stunted_pct, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "stunted_pct_high",
+            "type": "number",
+            "description": "Upper end of the uncertainty range for stunted_pct, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "stunted_thousands",
+            "type": "number",
+            "description": "Number of children under five who are stunted, in thousands.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "stunted_thousands_low",
+            "type": "number",
+            "description": "Lower end of the uncertainty range for stunted_thousands, in thousands.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "stunted_thousands_high",
+            "type": "number",
+            "description": "Upper end of the uncertainty range for stunted_thousands, in thousands.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "boys_stunted_pct",
+            "type": "number",
+            "description": "The same share for boys, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "girls_stunted_pct",
+            "type": "number",
+            "description": "The same share for girls, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "surveys before 2000 only: UNICEF says to interpret the figures with caution, because the newest survey behind them is from before 2000 (Bahrain and Mauritius). Otherwise blank.",
+            "constraints": {
+              "enum": [
+                "surveys before 2000 only"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regions.csv",
+      "name": "regions",
+      "title": "Stunted children under five by region, income group and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "region",
+            "type": "string",
+            "description": "World, United Nations region or group, or World Bank income group.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "world; continent (six that add up to the world); subregion (parts of the continents); country group (Sub-Saharan Africa and UN groups, which overlap the others); income group (World Bank classes; they add up to about 7 million fewer children than the world in 2024).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "world",
+                "continent",
+                "subregion",
+                "country group",
+                "income group"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year.",
+            "constraints": {
+              "required": true,
+              "minimum": 2000
+            }
+          },
+          {
+            "name": "stunted_pct",
+            "type": "number",
+            "description": "Children under five who are stunted (too short for their age), as a percentage of all children under five. A modelled estimate.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "stunted_thousands",
+            "type": "number",
+            "description": "Number of children under five who are stunted, in thousands.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "boys_stunted_pct",
+            "type": "number",
+            "description": "The same share for boys, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "girls_stunted_pct",
+            "type": "number",
+            "description": "The same share for girls, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "stunting-over-time",
+      "title": "In 2000 half of India's young children were stunted. Now it is a third, and in China under 5%",
+      "description": "Share of children under five who are too short for their age. Bangladesh has gone further than India, from 55% to 25%. Burundi has had the highest estimated rate every year since 2000, and its 55% is about the same as in 2012. These are estimates, fitted to the surveys each country has carried out.",
+      "resources": [
+        "countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "country",
+              "oneOf": [
+                "Burundi",
+                "India",
+                "Bangladesh",
+                "China"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.stunted_pct) && datum.stunted_pct !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.stunted_pct) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.country === 'Burundi' ? 'Burundi' : datum.country === 'India' ? 'India' : datum.country === 'Bangladesh' ? 'Bangladesh' : datum.country === 'China' ? 'China' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Burundi' ? 0 : datum.lab === 'India' ? 0 : datum.lab === 'Bangladesh' ? 0 : datum.lab === 'China' ? 0 : 0",
+            "as": "ldy"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Children under five who are stunted, %",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 70
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Burundi",
+                    "India",
+                    "Bangladesh",
+                    "China"
+                  ],
+                  "range": [
+                    "#c2410c",
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Country"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Children under five who are stunted, %",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Children under five who are stunted, %",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 70
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Burundi",
+                    "India",
+                    "Bangladesh",
+                    "China"
+                  ],
+                  "range": [
+                    "#c2410c",
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Children under five who are stunted, %",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 70
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Burundi",
+                    "India",
+                    "Bangladesh",
+                    "China"
+                  ],
+                  "range": [
+                    "#c2410c",
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "stunted-children-africa-asia",
+      "title": "Asia has 61 million fewer stunted children than in 2000. Africa has 9 million more",
+      "description": "Children under five who are too short for their age, in millions. In Asia the number fell from 138 million to 77 million. In Africa the share of children affected fell too, from 41% to 30%, but there are many more children, so the number rose from 56 million to 65 million.",
+      "resources": [
+        "regions"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "region",
+              "oneOf": [
+                "Asia",
+                "Africa"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.stunted_thousands) && datum.stunted_thousands !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.stunted_thousands) / 1000",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.region === 'Asia' ? 'Asia' : datum.region === 'Africa' ? 'Africa' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Asia' ? 0 : datum.lab === 'Africa' ? 0 : 0",
+            "as": "ldy"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Stunted children under five, millions",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 150
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Asia",
+                    "Africa"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#111827"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Region"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Stunted children under five, millions",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Stunted children under five, millions",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 150
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Asia",
+                    "Africa"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#111827"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Stunted children under five, millions",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 150
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Asia",
+                    "Africa"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#111827"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "highest-stunting-rates",
+      "title": "An estimated 55% of young children in Burundi are stunted. Nowhere else is it more than half",
+      "description": "The 15 countries with the highest estimated share of children under five who are too short for their age, 2024. The thin lines show how uncertain each estimate is. Eritrea and Papua New Guinea could be well above half: the newest surveys UNICEF lists for them are from about 2010. In 2000 the estimate was half or more in 15 countries.",
+      "resources": [
+        "countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 24
+        },
+        "transform": [
+          {
+            "filter": "toNumber(datum.year) == 2024"
+          },
+          {
+            "filter": "isValid(datum.stunted_pct) && datum.stunted_pct !== ''"
+          },
+          {
+            "calculate": "(toNumber(datum.stunted_pct)) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.country",
+            "as": "lab"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "v",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 15"
+          },
+          {
+            "calculate": "toNumber(datum.stunted_pct_low)",
+            "as": "lo"
+          },
+          {
+            "calculate": "toNumber(datum.stunted_pct_high)",
+            "as": "hi"
+          },
+          {
+            "calculate": "2",
+            "as": "zero"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "lab",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelLimit": 220,
+              "labelFontSize": 12
+            }
+          },
+          "x": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Children under five who are stunted, %, 2024",
+            "axis": {
+              "tickCount": 6,
+              "grid": false
+            },
+            "scale": {
+              "domainMax": 65
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": {
+                    "field": "lab",
+                    "oneOf": [
+                      "Burundi"
+                    ]
+                  },
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Country"
+                },
+                {
+                  "field": "v",
+                  "title": "Stunted, %",
+                  "format": ".1f"
+                },
+                {
+                  "field": "lo",
+                  "title": "Low, %",
+                  "format": ".1f"
+                },
+                {
+                  "field": "hi",
+                  "title": "High, %",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "rule",
+              "strokeWidth": 1.5,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "x": {
+                "field": "lo",
+                "type": "quantitative"
+              },
+              "x2": {
+                "field": "hi"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "fontSize": 12,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "zero",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ".0f"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.lab === 'Burundi'",
+                  "value": "#ffffff"
+                },
+                "value": "#111827"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
